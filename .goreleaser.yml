@@ -1,3 +1,5 @@
+version: 2
+
 before:
   hooks:
     - go mod tidy -v
@@ -34,10 +36,10 @@ universal_binaries:
 checksum:
   name_template: "checksums.txt"
 snapshot:
-  name_template: "nb"
+  version_template: "nb"
 archives:
   - name_template: "nb_{{ .Os }}_{{ .Arch }}"
-    format: zip
+    formats: [zip]
     files:
       - nb.yaml
       - README.md
